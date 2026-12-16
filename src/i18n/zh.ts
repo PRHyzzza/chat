@@ -101,6 +101,8 @@ export const zh = {
   providerBaseUrlPlaceholder: 'https://api.example.com/v1',
   providerModelLabel: '模型',
   providerModelPlaceholder: '模型 ID，例如 gpt-4.1-mini',
+  modelSelectorTooltip: '选择模型',
+  modelSelectorManage: '管理模型服务',
   providerDeepseekNote:
     'DeepSeek 支持资料检索、语音输入与朗读、文档解析和服务端标题；接口地址由部署配置决定。',
   providerGenericNote:

@@ -107,6 +107,8 @@ export const en = {
   providerBaseUrlPlaceholder: 'https://api.example.com/v1',
   providerModelLabel: 'Model',
   providerModelPlaceholder: 'Model ID, e.g. gpt-4.1-mini',
+  modelSelectorTooltip: 'Choose a model',
+  modelSelectorManage: 'Manage providers',
   providerDeepseekNote:
     'DeepSeek supports lookup, voice input and read-aloud, document parsing, and server-generated titles. The endpoint is determined by the deployment config.',
   providerGenericNote:

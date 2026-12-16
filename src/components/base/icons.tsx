@@ -550,3 +550,16 @@ export const IconPresetOutline16 = () => (
     <path d="M8 1.2 9.6 6.4 14.8 8 9.6 9.6 8 14.8 6.4 9.6 1.2 8 6.4 6.4Z" fill="currentColor" />
   </svg>
 )
+
+/** 模型选择图标：芯片轮廓，颜色跟随 currentColor */
+export const IconModelOutline16 = () => (
+  <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3.5" y="3.5" width="9" height="9" rx="1.5" stroke="currentColor" />
+    <rect x="6" y="6" width="4" height="4" rx="0.75" fill="currentColor" />
+    <path
+      d="M6.5 1.5v2M9.5 1.5v2M6.5 12.5v2M9.5 12.5v2M1.5 6.5h2M1.5 9.5h2M12.5 6.5h2M12.5 9.5h2"
+      stroke="currentColor"
+      strokeLinecap="round"
+    />
+  </svg>
+)

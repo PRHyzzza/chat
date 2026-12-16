@@ -266,6 +266,17 @@
   text-overflow: ellipsis;
 }
 
+/* 模型选择：模型 ID 可能较长，限宽后省略 */
+.modelToggle {
+  max-width: 150px;
+}
+
+.modelToggle .toggleLabel {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .toggle {
   display: inline-flex;
   flex-shrink: 0;

@@ -3,6 +3,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import {
   IconCheckOutline16,
   IconGlobeLanguageOutline14,
+  IconModelOutline16,
   IconPaperclipOutline16,
   IconPresetOutline16,
   IconSendOutline16,
@@ -13,6 +14,7 @@ import {
 import { ADULT_TRANSLATION_PRESET_ID, presetLabel, useAllPresets } from '../../services/presets.js'
 import {
   selectPreset,
+  setProviderOptions,
   setSearch,
   setThinking,
   useProvider,
@@ -75,6 +77,11 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
   const provider = useProvider()
   /** 资料检索、语音输入与朗读是 DeepSeek 专属能力 */
   const deepseekFeatures = provider.protocol === 'deepseek'
+  /** 快捷模型列表：常用模型在前；当前模型不在推荐列表时补到最前，保证能选中并显示勾选 */
+  const modelOptions = provider.models.length > 0 ? [...provider.models] : []
+  if (provider.model && !modelOptions.includes(provider.model)) {
+    modelOptions.unshift(provider.model)
+  }
   const fileInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const togglesRef = useRef<HTMLDivElement>(null)
@@ -222,8 +229,39 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
         </div>
       </div>
       <div className={styles.functionRow}>
-        {/* AI 预设 / 深度思考 / 智能搜索，tooltip 在按钮上方 */}
+        {/* 模型 / AI 预设 / 深度思考 / 智能搜索，tooltip 在按钮上方 */}
         <div ref={togglesRef} className={styles.toggles}>
+          <Menu
+            options={[
+              ...modelOptions.map((model) => ({
+                key: model,
+                label: model,
+                icon:
+                  model === provider.model ? <IconCheckOutline16 /> : <IconModelOutline16 />,
+                onSelect: () => setProviderOptions({ model }),
+              })),
+              {
+                key: 'manage',
+                label: t('modelSelectorManage'),
+                icon: <IconSettingsOutline16 />,
+                onSelect: () => openSettings('provider'),
+              },
+            ]}
+          >
+            {({ toggle }) => (
+              <button
+                type="button"
+                className={clsx(styles.toggle, styles.modelToggle)}
+                aria-label={t('modelSelectorTooltip')}
+                onClick={toggle}
+              >
+                <IconModelOutline16 />
+                <span className={styles.toggleLabel}>
+                  {provider.model || t('providerModelLabel')}
+                </span>
+              </button>
+            )}
+          </Menu>
           <Menu
             options={[
               ...presets.map((preset) => ({
